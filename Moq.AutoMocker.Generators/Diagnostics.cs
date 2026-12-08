@@ -102,6 +102,21 @@ public static class Diagnostics
                 : "use WithMock<T>() to create and register the mock in one call");
     }
 
+    public static class PreferWithFakeLogging
+    {
+        public const string DiagnosticId = "AMA0004";
+        private const string HelpLink = "https://github.com/moq/Moq.AutoMocker/blob/master/docs/SourceGenerators/FakeLoggingExtensionGenerator.md";
+        private const string Title = "Enable the fake logging source generator";
+        private const string MessageFormat = "Install 'Microsoft.Extensions.Diagnostics.Testing' to use the source generated 'WithFakeLogging()' extension instead of registering logging services with '{0}' (see {1})";
+        private const string Description = "WithFakeLogging configures fake loggers and a logger factory for capturing and verifying log messages. Install Microsoft.Extensions.Diagnostics.Testing to enable the source generator.";
+
+        internal static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(DiagnosticId, Title, MessageFormat,
+            "AutoMocker.Usage", DiagnosticSeverity.Info, isEnabledByDefault: true, description: Description, helpLinkUri: HelpLink);
+
+        public static Diagnostic Create(Location? location, string methodName)
+            => Diagnostic.Create(Rule, location, methodName, HelpLink);
+    }
+
     public static class DuplicateTargetType
     {
         public const string DiagnosticId = "AMG0004";

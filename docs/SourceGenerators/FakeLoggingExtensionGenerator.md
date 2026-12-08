@@ -18,6 +18,15 @@ dotnet add package Microsoft.Extensions.Diagnostics.Testing
 
 ## Usage
 
+### Analyzer recommendation (AMA0004)
+
+If the testing package is missing, `AutoMocker.Use` and `AutoMocker.With` calls
+that register logging interfaces or their implementations produce the
+informational diagnostic `AMA0004`. Install the package above, then use
+`mocker.WithFakeLogging()` to configure fake logging. The recommendation is
+disabled when the package is referenced or when
+`EnableMoqAutoMockerFakeLoggingGenerator` is explicitly `false`.
+
 ```csharp
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Testing;

@@ -89,4 +89,4 @@ Without the in-memory exporter, the 3.x generator emits an obsolete `WithApplica
 
 Most extension classes are internal partials. `AutoMockerHttpClientFactoryExtensions` is public. Avoid enabling the same generated extensions in mutually visible test projects; see [generator configuration](SourceGenerators.md#disabling-source-generators).
 
-Constructor-test attributes are covered in [Diagnostics](Diagnostics.md#constructortestsattribute); Roslyn host entry points are covered in [Compiler integration](CompilerIntegration.md).
+Constructor-test attributes are covered in [Diagnostics](Diagnostics.md#constructortestsattribute).
