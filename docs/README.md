@@ -7,7 +7,6 @@
 | [Resolvers](Resolvers.md) | Resolver pipeline, built-in resolvers, resolution contexts |
 | [Diagnostics and constructor tests](Diagnostics.md) | `ObjectCreationException`, `ConstructorTestsAttribute`, `TestGenerationBehavior` |
 | [HTTP](HttpClient.md) | `MockHttpMessageHandlerExtensions`, `IHttpMessageHandler`, `RequestMatcher` |
-| [Generated extensions](GeneratedExtensions.md) | Conditional extension signatures, grouped keyed-service overloads, telemetry accessors |
 | [Source generators](SourceGenerators.md) | Conditional options, logging, time, telemetry, keyed services, metrics, HTTP factory extensions |
 | [Package validation](PackageValidation.md) | Contributor guidance for compatibility checks |
 
