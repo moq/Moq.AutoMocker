@@ -91,6 +91,10 @@ public static AutoMocker WithFakeTimeProvider(this AutoMocker mocker)
 }
 ```
 
+The `WithFakeTimeProvider(DateTimeOffset startDateTime)` overload passes the supplied value to the fake's constructor. Both overloads return the same `AutoMocker`.
+
+`WithSystemTimeProvider()` is generated separately whenever `System.TimeProvider` is available from the .NET 8+ BCL or `Microsoft.Bcl.TimeProvider`; it does not require the testing package. It registers `TimeProvider.System` and returns the same container. Registration is explicit: an unconfigured `TimeProvider` follows normal mock resolution.
+
 ## How It Works
 
 The `WithFakeTimeProvider()` method:
@@ -169,6 +173,8 @@ You can disable this generator using an MSBuild property in your test project's 
   <EnableMoqAutoMockerFakeTimeProviderGenerator>false</EnableMoqAutoMockerFakeTimeProviderGenerator>
 </PropertyGroup>
 ```
+
+This disables the fake-provider extensions; `WithSystemTimeProvider()` remains available when `System.TimeProvider` is present.
 
 ### Example: Disabling in Project File
 

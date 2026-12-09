@@ -1,6 +1,6 @@
 # Moq.AutoMocker Source Generators
 
-For concise signatures with overloads grouped together, see [Generated extensions](GeneratedExtensions.md). See the [documentation index](README.md) for the core API.
+See the [documentation index](README.md) for the core API.
 
 Moq.AutoMock includes built-in source generators that provide compile-time code generation to enhance your testing experience. These generators automatically create boilerplate test code and extension methods, saving you time and reducing repetitive testing code.
 
@@ -132,7 +132,7 @@ var service = mocker.CreateInstance<MetricsService>();
 
 ### 7. [Fake Time Provider Extension Generator](SourceGenerators/FakeTimeProviderExtensionGenerator.md)
 
-Generates `WithFakeTimeProvider()` extension method when `Microsoft.Extensions.TimeProvider.Testing` is referenced.
+Generates `WithFakeTimeProvider()` and `WithFakeTimeProvider(DateTimeOffset)` when `Microsoft.Extensions.TimeProvider.Testing` is referenced, using Microsoft's `FakeTimeProvider`. `WithSystemTimeProvider()` is generated independently when `System.TimeProvider` is available from the .NET 8+ BCL or `Microsoft.Bcl.TimeProvider`. All return the same `AutoMocker` for fluent chaining.
 
 **Key Features:**
 - Provides a `FakeTimeProvider` for deterministic time-based testing
@@ -141,9 +141,8 @@ Generates `WithFakeTimeProvider()` extension method when `Microsoft.Extensions.T
 
 **Quick Example:**
 ```csharp
-mocker.WithFakeTimeProvider();
+mocker.WithFakeTimeProvider(new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero));
 var fakeTime = mocker.Get<FakeTimeProvider>();
-fakeTime.SetUtcNow(new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero));
 
 var service = mocker.CreateInstance<MyTimeSensitiveService>();
 fakeTime.Advance(TimeSpan.FromHours(1));
