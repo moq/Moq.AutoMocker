@@ -117,6 +117,21 @@ public static class Diagnostics
             => Diagnostic.Create(Rule, location, methodName, HelpLink);
     }
 
+    internal static class PreferWithTimeProvider
+    {
+        public const string DiagnosticId = "AMA0005";
+        private const string HelpLink = "https://github.com/moq/Moq.AutoMocker/blob/master/docs/SourceGenerators/FakeTimeProviderExtensionGenerator.md#analyzer-ama0005";
+        private const string Title = "Use the generated time provider extension";
+        private const string MessageFormat = "Use the source generated '{0}' extension method instead of registering the time provider with 'Use'";
+        private const string Description = "WithSystemTimeProvider registers TimeProvider.System. WithFakeTimeProvider registers the same fake as both TimeProvider and FakeTimeProvider.";
+
+        internal static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(DiagnosticId, Title, MessageFormat,
+            "AutoMocker.Usage", DiagnosticSeverity.Info, isEnabledByDefault: true, description: Description, helpLinkUri: HelpLink);
+
+        public static Diagnostic Create(Location? location, string replacement)
+            => Diagnostic.Create(Rule, location, replacement);
+    }
+
     public static class DuplicateTargetType
     {
         public const string DiagnosticId = "AMG0004";
