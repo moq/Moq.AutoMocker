@@ -95,6 +95,18 @@ The `WithFakeTimeProvider(DateTimeOffset startDateTime)` overload passes the sup
 
 `WithSystemTimeProvider()` is generated separately whenever `System.TimeProvider` is available from the .NET 8+ BCL or `Microsoft.Bcl.TimeProvider`; it does not require the testing package. It registers `TimeProvider.System` and returns the same container. Registration is explicit: an unconfigured `TimeProvider` follows normal mock resolution.
 
+## Analyzer: AMA0005
+
+The informational diagnostic `AMA0005` suggests the generated extension for direct `AutoMocker.Use` registrations when the matching extension is available:
+
+| Instead of | Use |
+| --- | --- |
+| `mocker.Use(TimeProvider.System)` | `mocker.WithSystemTimeProvider()` |
+| `mocker.Use<TimeProvider>(new FakeTimeProvider())` | `mocker.WithFakeTimeProvider()` |
+| `mocker.Use<TimeProvider>(new FakeTimeProvider(start))` | `mocker.WithFakeTimeProvider(start)` |
+
+Custom providers, pre-created instances, factories, and fake providers configured with an object initializer are not flagged. Suppress the rule with `dotnet_diagnostic.AMA0005.severity = none` in an `.editorconfig`.
+
 ## How It Works
 
 The `WithFakeTimeProvider()` method:
