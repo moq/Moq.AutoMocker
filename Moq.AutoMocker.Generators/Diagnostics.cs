@@ -132,6 +132,21 @@ public static class Diagnostics
             => Diagnostic.Create(Rule, location, replacement);
     }
 
+    internal static class PreferWithHttpContext
+    {
+        public const string DiagnosticId = "AMA0006";
+        private const string HelpLink = "https://github.com/moq/Moq.AutoMocker/blob/master/docs/SourceGenerators/HttpContextExtensionGenerator.md#analyzer-ama0006";
+        private const string Title = "Use the generated HTTP context extension";
+        private const string MessageFormat = "Use the source-generated 'WithHttpContext' extension instead of registering the HTTP context with '{0}'";
+        private const string Description = "WithHttpContext registers an HTTP context and a factory that always returns that same context.";
+
+        internal static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(DiagnosticId, Title, MessageFormat,
+            "AutoMocker.Usage", DiagnosticSeverity.Info, isEnabledByDefault: true, description: Description, helpLinkUri: HelpLink);
+
+        public static Diagnostic Create(Location? location, string methodName)
+            => Diagnostic.Create(Rule, location, methodName);
+    }
+
     public static class DuplicateTargetType
     {
         public const string DiagnosticId = "AMG0004";

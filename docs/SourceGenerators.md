@@ -170,6 +170,17 @@ var client = factory.CreateClient("catalog");
 
 [Learn more →](SourceGenerators/HttpClientFactoryExtensionGenerator.md)
 
+### 9. [HTTP Context Extension Generator](SourceGenerators/HttpContextExtensionGenerator.md)
+
+Generates `WithHttpContext()` when ASP.NET Core's HTTP context types are available. It shares one context between direct injection and `IHttpContextFactory`, and can use a preconfigured context or set the current user.
+
+```csharp
+mocker.WithHttpContext(user: testUser);
+var context = mocker.Get<HttpContext>();
+```
+
+The `AMA0006` analyzer suggests this extension for direct HTTP context registrations.
+
 ## Analyzer: Unnecessary Test Double Registration (AMA0003)
 
 The informational diagnostic `AMA0003` flags `Use` calls that register a plain,
@@ -254,6 +265,7 @@ Each source generator can be individually disabled using MSBuild properties in y
 | Meter Factory Extension | `EnableMoqAutoMockerMeterFactoryGenerator` |
 | Fake Time Provider Extension | `EnableMoqAutoMockerFakeTimeProviderGenerator` |
 | HTTP Client Factory Extension | `EnableMoqAutoMockerHttpClientFactoryGenerator` |
+| HTTP Context Extension | `EnableMoqAutoMockerHttpContextGenerator` |
 
 **Example: Disabling a generator**
 ```xml

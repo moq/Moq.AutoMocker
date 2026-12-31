@@ -11,5 +11,6 @@
     <CompilerVisibleProperty Include="EnableMoqAutoMockerMeterFactoryGenerator" />
     <CompilerVisibleProperty Include="EnableMoqAutoMockerFakeTimeProviderGenerator" />
     <CompilerVisibleProperty Include="EnableMoqAutoMockerHttpClientFactoryGenerator" />
+    <CompilerVisibleProperty Include="EnableMoqAutoMockerHttpContextGenerator" />
   </ItemGroup>
 </Project>
